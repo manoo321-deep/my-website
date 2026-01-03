@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة ندى - تاريخ التشريع الإسلامي</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="loginContainer" class="login-modal">
+        <div class="login-form-container">
+            <div class="login-header">
+                <h1>💎 منصة ندى</h1>
+                <p>منصة تعليمية متخصصة في تاريخ التشريع الإسلامي</p>
+            </div>
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="username">اسم المستخدم:</label>
+                    <input type="text" id="username" placeholder="أدخل اسم المستخدم" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">كلمة المرور:</label>
+                    <input type="password" id="password" placeholder="أدخل كلمة المرور" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-login">دخول المنصة</button>
+            </form>
+            <div id="loginError" class="login-error" style="display: none;"></div>
+            <p class="login-footer">جميع الحقوق محفوظة © 2026 منصة ندى</p>
+        </div>
+    </div>
+
+    <div id="mainContent" class="main-container" style="display: none;">
+        <header class="header">
+            <div class="container header-flex">
+                <div class="logo-section">
+                    <h1 class="platform-name">💎 منصة ندى</h1>
+                    <p class="platform-subtitle">تاريخ التشريع الإسلامي</p>
+                </div>
+                <div class="header-user">
+                    <div class="user-info">
+                        <span id="userName"></span>
+                        <small id="userLevel"></small>
+                    </div>
+                    <button class="btn btn-logout" onclick="logout()">تسجيل الخروج</button>
+                </div>
+            </div>
+        </header>
+
+        <nav class="navbar">
+            <div class="container">
+                <ul class="nav-links">
+                    <li><a href="#" onclick="showSection('home')">الرئيسية</a></li>
+                    <li><a href="#" onclick="showSection('lessons')">الدروس</a></li>
+                    <li><a href="#" onclick="showSection('resources')">الموارد</a></li>
+                    <li><a href="#" onclick="showSection('quiz')">الاختبار</a></li>
+                    <li><a href="#" onclick="showSection('dashboard')">لوحة التحكم</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <div class="container">
+                
+                <section id="homeSection" class="section-page">
+                    <div class="welcome-banner">
+                        <h2>أهلاً وسهلاً بك في منصة ندى</h2>
+                        <p>منصة ندى تقدم لك شرح مفصل لتاريخ التشريع الإسلامي</p>
+                    </div>
+
+                    <div class="modules-grid">
+                        <div class="module-card" onclick="showSection('lessons')">
+                            <div class="module-icon">📚</div>
+                            <h3>الدروس</h3>
+                            <p>تعلم المحتوى التعليمي من البداية حتى النهاية</p>
+                            <span class="module-badge">5 وحدات</span>
+                        </div>
+                        <div class="module-card" onclick="showSection('resources')">
+                            <div class="module-icon">📖</div>
+                            <h3>الموارد</h3>
+                            <p>أدوات وملاحظات تساعدك على الفهم الأعمق</p>
+                            <span class="module-badge">ملاحظات</span>
+                        </div>
+                        <div class="module-card" onclick="showSection('quiz')">
+                            <div class="module-icon">🧪</div>
+                            <h3>الاختبارات</h3>
+                            <p>اختبر معلوماتك من خلال 60 سؤال شامل</p>
+                            <span class="module-badge">60 سؤال</span>
+                        </div>
+                        <div class="module-card" onclick="showSection('dashboard')">
+                            <div class="module-icon">📊</div>
+                            <h3>التقدم</h3>
+                            <p>تابع تقدمك وأدائك في المنصة</p>
+                            <span class="module-badge">إحصائيات</span>
+                        </div>
+                    </div>
+
+                    <div class="info-boxes">
+                        <div class="info-box">
+                            <h3>📌 معلومات مهمة</h3>
+                            <p>هذه المنصة مصممة خصيصاً لطلاب السنة الأولى بكلية الحقوق لفهم تاريخ التشريع الإسلامي بعمق.</p>
+                        </div>
+                        <div class="info-box">
+                            <h3>🎯 الهدف</h3>
+                            <p>تمكينك من استيعاب المفاهيم الأساسية والتاريخية للتشريع الإسلامي والاستعداد للامتحانات.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="lessonsSection" class="section-page" style="display: none;">
+                    <h2>الدروس والوحدات الدراسية</h2>
+                    <div id="lessonsContainer" class="lessons-grid"></div>
+                </section>
+
+                <section id="resourcesSection" class="section-page" style="display: none;">
+                    <h2>الموارد والملاحظات</h2>
+                    <div id="resourcesContainer" class="resources-grid"></div>
+                </section>
+
+                <section id="quizSection" class="section-page" style="display: none;">
+                    <h2>الاختبارات الشاملة</h2>
+                    <div id="quizContainer"></div>
+                </section>
+
+                <section id="dashboardSection" class="section-page" style="display: none;">
+                    <h2>لوحة التحكم والإحصائيات</h2>
+                    <div id="dashboardContainer" class="dashboard-grid"></div>
+                </section>
+
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div class="container">
+                <p>&copy; 2026 منصة ندى - جميع الحقوق محفوظة</p>
+                <p>منصة تعليمية لطلاب السنة الأولى بكلية القانون</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
